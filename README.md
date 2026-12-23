@@ -1,12 +1,13 @@
 # Runtime async accepts code that C# should reject, and the code gives wrong answers
 
 .NET 11 can run `async` methods in the runtime itself instead of through compiler-generated state machines.
-You turn this on per project with `<Features>runtime-async=on</Features>`. It is off by default.
+You turn this on per project with `<Features>runtime-async=on</Features>`. It is off by default,
+and Microsoft documents it as a [preview feature](https://learn.microsoft.com/dotnet/csharp/asynchronous-programming/runtime-async).
 
 With the feature on, the C# compiler in the current SDK (11.0.101) no longer reports
 [CS4007](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/async-await-errors)
 when a `Span<T>`, `ReadOnlySpan<T>` or another `ref struct` is used after an `await`. The code compiles without
-a warning. At run time the span is empty after the first `await`:
+a warning. At run time the span is empty once an `await` has suspended the method:
 
 ```csharp
 static async Task<int> Sum(int[] data)
@@ -83,7 +84,8 @@ dotnet build -p:Features=runtime-async=off --artifacts-path ./artifacts-check
 ```
 
 CS4007 in that build marks the affected code. If your project sets other compiler features, repeat them in the
-command, because `-p:Features` replaces the whole list. A project that also targets .NET 10 or older with the feature
+command, because `-p:Features` replaces the whole list. The documentation also names a `UseRuntimeAsync` property, but
+SDK 11.0.101 does not know it: with `UseRuntimeAsync=false` and the feature on, the cases here still compile. A project that also targets .NET 10 or older with the feature
 off gets this check for free from that target.
 
 **Use a separate folder or `--no-incremental`.** Without it, the check can pass without compiling anything. MSBuild
