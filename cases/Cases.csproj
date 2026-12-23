@@ -8,7 +8,7 @@
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
 
-  <!-- dotnet run -p:RuntimeAsync=off   turns the feature off -->
+  <!-- -p:RuntimeAsync=off turns the feature off. Build with the no-incremental option then, or nothing may be compiled. -->
   <PropertyGroup>
     <RuntimeAsync Condition="'$(RuntimeAsync)' == ''">on</RuntimeAsync>
     <Features>$(Features);runtime-async=$(RuntimeAsync)</Features>
