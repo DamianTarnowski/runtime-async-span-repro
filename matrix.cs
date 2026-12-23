@@ -27,45 +27,54 @@ var builds =
 
 // One restore per compiler, then every variant is compiled from scratch (--no-incremental, see stale-build.cs).
 var results = new Result[builds.Length];
-var options = new ParallelOptions { MaxDegreeOfParallelism = jobs };
-await Parallel.ForEachAsync(builds.Index().GroupBy(b => b.Item.compiler), options, async (group, _) =>
+try
 {
-    string output = Path.Combine(work, group.Key.Version is "" ? "sdk" : group.Key.Version);
-    string[] common = [Path.Combine(root, "cases"), "-nodeReuse:false", "-p:UseSharedCompilation=false",
-        $"-p:CompilerVersion={group.Key.Version}", "--artifacts-path", output];
-    var restore = await Exec("dotnet", ["restore", .. common]);
-    if (restore.ExitCode != 0)
-        throw new InvalidOperationException(restore.Output);
-
-    foreach (var (i, (compiler, mode, configuration)) in group)
+    var options = new ParallelOptions { MaxDegreeOfParallelism = jobs };
+    await Parallel.ForEachAsync(builds.Index().GroupBy(b => b.Item.compiler), options, async (group, _) =>
     {
-        var build = await Exec("dotnet", ["build", .. common, "-c", configuration, "--no-restore", "--no-incremental",
-            "--nologo", "-v", "q", $"-p:RuntimeAsync={mode}"]);
-        string[] errors = [.. Regex.Matches(build.Output, @"\w+\.cs\(\d+,\d+\): error (\w+)|error (\w+)")
-            .Select(m => m.Value).Distinct()];
-        string[] rows = [];
-        if (build.ExitCode == 0)
-        {
-            string dll = Path.Combine(output, "bin", "Cases", configuration.ToLowerInvariant(), "Cases.dll");
-            rows = (await Exec("dotnet", dll)).Output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        }
+        string output = Path.Combine(work, group.Key.Version is "" ? "sdk" : group.Key.Version);
+        string[] common = [Path.Combine(root, "cases"), "-nodeReuse:false", "-p:UseSharedCompilation=false",
+            $"-p:CompilerVersion={group.Key.Version}", "--artifacts-path", output];
+        var restore = await Exec("dotnet", ["restore", .. common]);
+        if (restore.ExitCode != 0)
+            throw new InvalidOperationException(restore.Output);
 
-        results[i] = new(compiler.Label, mode, configuration, build.ExitCode, errors, rows);
-    }
-});
-Directory.Delete(work, recursive: true);
+        foreach (var (i, (compiler, mode, configuration)) in group)
+        {
+            var build = await Exec("dotnet", ["build", .. common, "-c", configuration, "--no-restore", "--no-incremental",
+                "--nologo", "-v", "q", $"-p:RuntimeAsync={mode}"]);
+            string[] errors = [.. Regex.Matches(build.Output, @"(\w+\.cs\(\d+,\d+\): )?error (?<code>\w+)")
+                .DistinctBy(m => m.Value).Select(m => m.Groups["code"].Value)];
+            string[] rows = [];
+            if (build.ExitCode == 0)
+            {
+                string dll = Path.Combine(output, "bin", "Cases", configuration.ToLowerInvariant(), "Cases.dll");
+                var run = await Exec("dotnet", dll);
+                if (run.ExitCode != 0)
+                    throw new InvalidOperationException(run.Output);
+                rows = run.Output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            }
+
+            results[i] = new(compiler.Label, mode, configuration, build.ExitCode, errors, rows);
+        }
+    });
+}
+finally
+{
+    Directory.Delete(work, recursive: true);
+}
 
 var report = new StringBuilder();
 report.AppendLine($"# Results on {RuntimeInformation.OSDescription.Trim()} ({RuntimeInformation.OSArchitecture})");
 report.AppendLine();
 report.AppendLine($"Written by `dotnet run matrix.cs` on {DateTime.UtcNow:yyyy-MM-dd}. SDK {sdk}, runtime {Environment.Version}.");
 report.AppendLine();
-report.AppendLine("| Compiler | runtime-async | Configuration | Build | foreach over a span (15) | index into a span (15) | own ref struct (42) | control: array (15) |");
-report.AppendLine("|---|---|---|---|---|---|---|---|");
+report.AppendLine("| Compiler | runtime-async | Configuration | Build | foreach over a span (15) | same loop, nothing suspends (15) | text argument before an await (5) | index into a span (15) | own ref struct (42) | control: array (15) |");
+report.AppendLine("|---|---|---|---|---|---|---|---|---|---|");
 foreach (Result r in results)
 {
-    string build = r.ExitCode == 0 ? "**succeeds**" : "rejected: " + string.Join(", ", r.Errors.CountBy(e => e[^6..]).Select(g => $"{g.Value}× {g.Key}"));
-    string[] cells = r.ExitCode == 0 ? [.. r.Rows.Select(row => row.Split('|')[2])] : ["–", "–", "–", "–"];
+    string build = r.ExitCode == 0 ? "**succeeds**" : "rejected: " + string.Join(", ", r.Errors.CountBy(e => e).Select(g => $"{g.Value}× {g.Key}"));
+    string[] cells = r.ExitCode == 0 ? [.. r.Rows.Select(row => row.Split('|')[2])] : ["–", "–", "–", "–", "–", "–"];
     report.AppendLine($"| {r.Compiler} | {r.Mode} | {r.Configuration} | {build} | {string.Join(" | ", cells)} |");
 }
 

@@ -24,7 +24,16 @@ static async Task<int> Sum(int[] data)
 // Sum([1, 2, 3, 4, 5]) returns 1, not 15. No exception.
 ```
 
-With the feature off, the same code does not compile, which is correct.
+A plain call is enough too. Here `Write` receives an empty text:
+
+```csharp
+Write("hello", await NextAsync());   // void Write(ReadOnlySpan<char> text, int number)
+```
+
+With the feature off, neither example compiles, which is correct.
+
+**Tests can miss it.** The span is lost only when the `await` really suspends the method. If the awaited work is already
+finished, as with a write to a `MemoryStream`, the answer is right. The same code then fails with real I/O.
 
 - Reported in [dotnet/roslyn#86469](https://github.com/dotnet/roslyn/issues/86469) on 14 November 2026.
 - Fixed in [dotnet/roslyn#86486](https://github.com/dotnet/roslyn/pull/86486) by akasakariko, merged on 17 November 2026.
@@ -49,7 +58,9 @@ What the wrong results look like on SDK 11.0.101:
 | Case | Expected | Debug | Release |
 |---|---|---|---|
 | `foreach` over a span | 15 | 1 | 1 |
-| index into a span | 15 | `IndexOutOfRangeException` | `NullReferenceException` |
+| the same `foreach`, but nothing suspends | 15 | 15 | 15 |
+| text passed as `ReadOnlySpan<char>`, next argument awaits | 5 characters | 0 | 0 |
+| index into a span | 15 | `IndexOutOfRangeException` | `IndexOutOfRangeException` |
 | field of your own `ref struct` | 42 | 0 | 0 |
 | the same `foreach` over an array | 15 | 15 | 15 |
 
