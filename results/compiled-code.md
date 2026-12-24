@@ -1,6 +1,6 @@
 # The same code, compiled in different ways
 
-Run by hand on 2026-12-23 with SDK 11.0.101 and runtime 11.0.1 on Windows 11 (x64) and Ubuntu 24.04 (x64).
+Run by hand on 2026-12-23 and 2026-12-24 with SDK 11.0.101 and runtime 11.0.1 on Windows 11 (x64) and Ubuntu 24.04 (x64).
 
 ## What is left after the `await`
 
@@ -21,7 +21,7 @@ In PowerShell, set `$env:DOTNET_TieredCompilation=0` in a separate session, beca
 
 ## The change during one run
 
-From `changes-while-running.cs`. Each case is called again and again for three seconds.
+From `changes-while-running.cs`. Each case is called again and again for three seconds. Both systems give the same results.
 
 | Case | Expected | Debug | Release | Release, optimized from the start | Native AOT |
 |---|---|---|---|---|---|
@@ -30,16 +30,15 @@ From `changes-while-running.cs`. Each case is called again and again for three s
 | array argument before an await | 16 | 10 | 10, later NullReferenceException | NullReferenceException | NullReferenceException |
 | control: foreach over an array | 1,2,3 | 1,2,3 | 1,2,3 | 1,2,3 | 1,2,3 |
 
-In Release the change came after 75 to 104 calls on the Windows laptop and after 210 to 984 calls on a busy Linux server. The script
-waits a millisecond between calls. In a tight loop without that pause it took over a million calls. The JIT prepares the
-optimized version in the background, so the number differs from run to run. Debug and the two argument cases were run on
-Windows only.
+In Release the change came between calls 75 and 104 on the Windows laptop, and between calls 237 and 946 on a busy Linux server. The
+script waits a millisecond between calls. In a tight loop without that pause it took over a million calls. The JIT prepares the
+optimized version in the background, so the number differs from run to run.
 
 The text argument is right in optimized code only by accident, because the method reads nothing but the length.
 
-With ReadyToRun (`-p:PublishAot=false -p:PublishReadyToRun=true`) these cases gave the same results as in Release, and on Windows the
-change came after 45 to 53 calls. On Linux only the loop and the control were run this way. Not every method behaves like this. In
-another small program compiled with ReadyToRun, the first calls threw and later ones gave the right result.
+With ReadyToRun (`-p:PublishAot=false -p:PublishReadyToRun=true`) these cases gave the same results as in Release. The change
+came between calls 45 and 53 on Windows, and between calls 240 and 994 on Linux. Not every method behaves like this. In another small
+program compiled with ReadyToRun, the first calls threw and later ones gave the right result.
 
 ```bash
 dotnet run changes-while-running.cs

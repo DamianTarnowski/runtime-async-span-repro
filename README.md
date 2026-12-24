@@ -55,9 +55,8 @@ variables. Measurements, also for ReadyToRun: [results/compiled-code.md](results
 finished, as with a write to a `MemoryStream`, the answer is right. The same code then fails with real I/O. With the default settings,
 a test that calls the method once also misses what the optimized version does.
 
-**It happens in real code.** Of 1,229 public repositories whose build files turn the feature on, 10 have code that the compiler
-should have rejected. A second scan with a corrected scanner is not finished yet, so these numbers may change. How this was counted, and
-its limits: [survey](survey/README.md).
+**It happens in real code.** Of 1,227 public repositories whose build files turn the feature on, 10 have code that the compiler
+should have rejected. How this was counted, and its limits: [survey](survey/README.md).
 
 - Reported in [dotnet/roslyn#86469](https://github.com/dotnet/roslyn/issues/86469) on 14 November 2026.
 - Fixed in [dotnet/roslyn#86486](https://github.com/dotnet/roslyn/pull/86486) by akasakariko, merged on 17 November 2026.

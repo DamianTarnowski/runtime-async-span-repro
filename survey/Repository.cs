@@ -76,6 +76,7 @@ partial class Repository
 
     async Task Save(string path)
     {
+        File.Delete(path + ".part");   // left by an interrupted run
         using (ZipArchive zip = ZipFile.Open(path + ".part", ZipArchiveMode.Create))
         {
             zip.Comment = Commit;
