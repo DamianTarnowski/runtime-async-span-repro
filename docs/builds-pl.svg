@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="906" height="295" viewBox="0 0 906 295" role="img" aria-labelledby="heading summary" lang="pl">
+  <title id="heading">Wyniki kompilacji na dwóch systemach x64</title>
+  <desc id="summary">Każde pole odpowiada wierszowi w tabeli. Oba raporty zawierają po cztery kompilacje i sześć odrzuceń z CS4007.</desc>
+  <rect x="1" y="1" width="904" height="293" rx="20" fill="#13243a" stroke="#30455b"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <text x="34" y="47" fill="#fffdf7" font-size="27" font-weight="700">Wyniki kompilacji na dwóch systemach x64</text>
+  <text x="869" y="45" text-anchor="end" fill="#c6d5e6" font-size="17">2026-12-23</text>
+  <path d="M34 70H870" stroke="#3b516c"/>
+  <g font-family="Consolas, Menlo, monospace" font-size="15" fill="#c6d5e6">
+    <text x="34" y="102">WIERSZ RAPORTU</text>
+    <text x="219" y="102" text-anchor="middle">01</text>
+    <text x="288" y="102" text-anchor="middle">02</text>
+    <text x="357" y="102" text-anchor="middle">03</text>
+    <text x="426" y="102" text-anchor="middle">04</text>
+    <text x="495" y="102" text-anchor="middle">05</text>
+    <text x="564" y="102" text-anchor="middle">06</text>
+    <text x="633" y="102" text-anchor="middle">07</text>
+    <text x="702" y="102" text-anchor="middle">08</text>
+    <text x="771" y="102" text-anchor="middle">09</text>
+    <text x="840" y="102" text-anchor="middle">10</text>
+  </g>
+  <g transform="translate(0 121)">
+    <text x="34" y="28" fill="#fafbff" font-weight="600" font-size="19">Windows x64</text>
+    <rect x="189" y="0" width="60" height="43" rx="8" fill="#ffe5ac"/>
+    <text x="219" y="28" fill="#713400" text-anchor="middle" font-size="18" font-weight="700">K</text>
+    <rect x="258" y="0" width="60" height="43" rx="8" fill="#ffe5ac"/>
+    <text x="288" y="28" fill="#713400" text-anchor="middle" font-size="18" font-weight="700">K</text>
+    <rect x="327" y="0" width="60" height="43" rx="8" fill="#c3eeed"/>
+    <text x="357" y="28" fill="#104847" text-anchor="middle" font-size="18" font-weight="700">O</text>
+    <rect x="396" y="0" width="60" height="43" rx="8" fill="#c3eeed"/>
+    <text x="426" y="28" fill="#104847" text-anchor="middle" font-size="18" font-weight="700">O</text>
+    <rect x="465" y="0" width="60" height="43" rx="8" fill="#ffe5ac"/>
+    <text x="495" y="28" fill="#713400" text-anchor="middle" font-size="18" font-weight="700">K</text>
+    <rect x="534" y="0" width="60" height="43" rx="8" fill="#c3eeed"/>
+    <text x="564" y="28" fill="#104847" text-anchor="middle" font-size="18" font-weight="700">O</text>
+    <rect x="603" y="0" width="60" height="43" rx="8" fill="#ffe5ac"/>
+    <text x="633" y="28" fill="#713400" text-anchor="middle" font-size="18" font-weight="700">K</text>
+    <rect x="672" y="0" width="60" height="43" rx="8" fill="#c3eeed"/>
+    <text x="702" y="28" fill="#104847" text-anchor="middle" font-size="18" font-weight="700">O</text>
+    <rect x="741" y="0" width="60" height="43" rx="8" fill="#c3eeed"/>
+    <text x="771" y="28" fill="#104847" text-anchor="middle" font-size="18" font-weight="700">O</text>
+    <rect x="810" y="0" width="60" height="43" rx="8" fill="#c3eeed"/>
+    <text x="840" y="28" fill="#104847" text-anchor="middle" font-size="18" font-weight="700">O</text>
+  </g>
+  <g transform="translate(0 173)">
+    <text x="34" y="28" fill="#fafbff" font-weight="600" font-size="19">Ubuntu x64</text>
+    <rect x="189" y="0" width="60" height="43" rx="8" fill="#ffe5ac"/>
+    <text x="219" y="28" fill="#713400" text-anchor="middle" font-size="18" font-weight="700">K</text>
+    <rect x="258" y="0" width="60" height="43" rx="8" fill="#ffe5ac"/>
+    <text x="288" y="28" fill="#713400" text-anchor="middle" font-size="18" font-weight="700">K</text>
+    <rect x="327" y="0" width="60" height="43" rx="8" fill="#c3eeed"/>
+    <text x="357" y="28" fill="#104847" text-anchor="middle" font-size="18" font-weight="700">O</text>
+    <rect x="396" y="0" width="60" height="43" rx="8" fill="#c3eeed"/>
+    <text x="426" y="28" fill="#104847" text-anchor="middle" font-size="18" font-weight="700">O</text>
+    <rect x="465" y="0" width="60" height="43" rx="8" fill="#ffe5ac"/>
+    <text x="495" y="28" fill="#713400" text-anchor="middle" font-size="18" font-weight="700">K</text>
+    <rect x="534" y="0" width="60" height="43" rx="8" fill="#c3eeed"/>
+    <text x="564" y="28" fill="#104847" text-anchor="middle" font-size="18" font-weight="700">O</text>
+    <rect x="603" y="0" width="60" height="43" rx="8" fill="#ffe5ac"/>
+    <text x="633" y="28" fill="#713400" text-anchor="middle" font-size="18" font-weight="700">K</text>
+    <rect x="672" y="0" width="60" height="43" rx="8" fill="#c3eeed"/>
+    <text x="702" y="28" fill="#104847" text-anchor="middle" font-size="18" font-weight="700">O</text>
+    <rect x="741" y="0" width="60" height="43" rx="8" fill="#c3eeed"/>
+    <text x="771" y="28" fill="#104847" text-anchor="middle" font-size="18" font-weight="700">O</text>
+    <rect x="810" y="0" width="60" height="43" rx="8" fill="#c3eeed"/>
+    <text x="840" y="28" fill="#104847" text-anchor="middle" font-size="18" font-weight="700">O</text>
+  </g>
+  <text x="34" y="262" fill="#c6d5e6" font-size="17">W każdym raporcie</text>
+  <text x="232" y="262" fill="#ffe5ac" font-size="18" font-weight="600">K · 4 skompilowane</text>
+  <text x="485" y="262" fill="#c3eeed" font-size="18" font-weight="600">O · 6 odrzuconych z CS4007</text>
+  </g>
+</svg>

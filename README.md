@@ -1,10 +1,18 @@
-# Runtime async accepts code that C# should reject, and the code gives wrong answers
+# .NET 11 runtime async and CS4007
+
+**[Guide to the tables from 23 December 2026](docs/reading-results.md)** · [Polski](README.pl.md) · [Windows](results/windows.md) · [Ubuntu](results/linux.md)
+
+The Windows and Ubuntu reports agree on all ten configurations. Six stopped with the expected CS4007 diagnostic. Four built, but some values computed by the resulting programs differed from the expected values.
+
+![The ten rows agree on Windows and Ubuntu x64. Rows 1, 2, 5 and 7 built. The others were rejected with CS4007.](docs/builds.svg)
+
+## What was observed
 
 .NET 11 can run `async` methods in the runtime itself instead of through compiler-generated state machines.
 You turn this on per project with `<Features>runtime-async=on</Features>`. It is off by default,
 and Microsoft documents it as a [preview feature](https://learn.microsoft.com/dotnet/csharp/asynchronous-programming/runtime-async).
 
-With the feature on, the C# compiler in the current SDK (11.0.101) no longer reports
+With the feature on, the C# compiler bundled with SDK 11.0.101 did not report
 [CS4007](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/async-await-errors)
 when a `Span<T>`, `ReadOnlySpan<T>` or another `ref struct` is created before an `await` and used after it. The code
 compiles without a warning. At run time the span is lost once the `await` has suspended the method:
@@ -65,7 +73,7 @@ should have rejected. How this was counted, and its limits: [survey](survey/READ
 
 ## Results
 
-Windows and Linux give the same results.
+The recorded Windows and Ubuntu x64 tables agree. See the [reading guide](docs/reading-results.md) for what the rows count.
 
 | Compiler | runtime async on | runtime async off |
 |---|---|---|
